@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Vendas</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+display:flex;
+
+background:
+radial-gradient(
+circle,
+rgba(0,255,100,.08),
+transparent 35%
+),
+#070707;
+
+height:100vh;
+
+overflow:hidden;
+
+color:white;
+
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+width:250px;
+
+background:#0d0d0d;
+
+padding:25px;
+
+border-right:1px solid rgba(0,255,100,.08);
+
+}
+
+.logo{
+
+font-size:35px;
+
+font-weight:bold;
+
+margin-bottom:40px;
+
+}
+
+.green{
+
+color:#18ff71;
+
+}
+
+.menu{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+}
+
+.menu a{
+
+padding:16px;
+
+border-radius:12px;
+
+text-decoration:none;
+
+color:#aaa;
+
+transition:.3s;
+
+}
+
+.menu a:hover,
+.active{
+
+background:
+linear-gradient(
+90deg,
+rgba(24,255,113,.25),
+transparent);
+
+color:#18ff71;
+
+}
+
+/* MAIN */
+
+.main{
+
+flex:1;
+
+padding:30px;
+
+overflow:auto;
+
+}
+
+.top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:25px;
+
+}
+
+.title{
+
+font-size:38px;
+
+}
+
+/* CARD */
+
+.card{
+
+background:#111;
+
+padding:25px;
+
+border-radius:20px;
+
+margin-bottom:25px;
+
+border:1px solid rgba(0,255,100,.08);
+
+}
+
+/* FORM */
+
+.form{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:15px;
+
+}
+
+.form button{
+
+grid-column:1/-1;
+
+}
+
+input,
+select{
+
+padding:14px;
+
+background:#181818;
+
+border:1px solid #222;
+
+border-radius:10px;
+
+color:white;
+
+outline:none;
+
+}
+
+input:focus,
+select:focus{
+
+border-color:#18ff71;
+
+}
+
+.btn{
+
+background:#18ff71;
+
+padding:14px;
+
+border:none;
+
+border-radius:10px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+/* TABLE */
+
+.table-wrapper{
+
+overflow-x:auto;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+min-width:700px;
+
+}
+
+th{
+
+padding:18px;
+
+text-align:left;
+
+color:#18ff71;
+
+border-bottom:1px solid #222;
+
+}
+
+td{
+
+padding:18px;
+
+border-bottom:1px solid #222;
+
+}
+
+.delete{
+
+background:red;
+
+border:none;
+
+padding:10px 14px;
+
+border-radius:8px;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+.delete:hover{
+
+opacity:.8;
+
+}
+
+@media(max-width:1000px){
+
+.form{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+
+<span class="green">
+
+FIT
+
+</span>
+
+SYNC
+
+</div>
+
+<div class="menu">
+
+<a href="/dashboard">
+
+Dashboard
+
+</a>
+
+<a href="/clientes">
+
+Clientes
+
+</a>
+
+<a href="/produtos">
+
+Produtos
+
+</a>
+
+<a href="/usuario">
+
+Usuário
+
+</a>
+
+<a class="active" href="/vendas">
+
+Vendas
+
+</a>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="top">
+
+<h1 class="title">
+
+Vendas
+
+</h1>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+Registrar Venda
+
+</h2>
+
+<br>
+
+<form
+action="/add_venda"
+method="POST"
+class="form">
+
+<select
+name="aluno_id"
+required>
+
+<option value="">
+
+Selecione um Cliente
+
+</option>
+
+{% for cliente in clientes %}
+
+<option value="{{cliente.id}}">
+
+{{cliente.nome}}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<input
+name="valor_total"
+placeholder="Valor Total"
+required>
+
+<input
+name="data_venda"
+type="date">
+
+<select
+name="forma_pagamento"
+required>
+
+<option value="">
+
+Selecione a Forma de Pagamento
+
+</option>
+
+<option value="Cartão">
+
+Cartão
+
+</option>
+
+<option value="Dinheiro">
+
+Dinheiro
+
+</option>
+
+<option value="Pix">
+
+Pix
+
+</option>
+
+</select>
+
+<button
+type="submit"
+class="btn">
+
+Registrar Venda
+
+</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+Vendas Registradas
+
+</h2>
+
+<br>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Cliente</th>
+
+<th>Valor</th>
+
+<th>Data</th>
+
+<th>Pagamento</th>
+
+<th>Ação</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for v in vendas %}
+
+<tr>
+
+<td>{{v.id}}</td>
+
+<td>{{v.cliente_nome}}</td>
+
+<td>R$ {{v.valor_total}}</td>
+
+<td>{{v.data_venda}}</td>
+
+<td>{{v.forma_pagamento}}</td>
+
+<td>
+
+<a href="/delete_venda/{{v.id}}">
+
+<button
+type="button"
+class="delete">
+
+Excluir
+
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
